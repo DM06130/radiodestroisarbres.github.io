@@ -409,16 +409,20 @@ audio {
 
             <audio
                 id="radio-aac"
-                controls
-                preload="none"
-                aria-label="Lecteur AAC, flux en préparation"
-            >
-                Votre navigateur ne supporte pas le lecteur audio.
+    controls
+    preload="none"
+    aria-label="Lecteur AAC"
+>
+    <source
+        src="https://radiodes3arbres.duckdns.org/stream-aac"
+        type="audio/aac"
+    >
+    Votre navigateur ne supporte pas le lecteur audio.
             </audio>
 
             <div class="live">
-                <span class="live-dot pending-dot"></span>
-                Flux AAC en préparation
+                <span class="live-dot"></span>
+En direct 24h/24
             </div>
 
         </div>
