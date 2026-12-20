@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Radio des 3 Arbres</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
     margin: 0;
     padding: 0;
     width: 100%;
@@ -22,12 +19,11 @@ body {
 }
 
 body {
-
     min-height: 100vh;
-
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 30px 16px;
 
     font-family: Arial, sans-serif;
 
@@ -41,27 +37,60 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
 }
 
+/* =========================
+   GROUPE DES DEUX LECTEURS
+   ========================= */
+
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 14px;
+
+    width: 100%;
+    max-width: 734px;
+}
+
+/* =========================
+   COLONNE DE CHAQUE PLAYER
+   ========================= */
+
+.player-column {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 360px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* TITRE AU-DESSUS DU PLAYER */
+
+.player-label {
+    margin: 0;
+    color: white;
+    font-size: 27px;
+    font-weight: normal;
+    text-align: center;
+}
 
 /* =========================
    CARTE DU PLAYER
    ========================= */
 
 .player {
-
-    width: 360px;
-    max-width: 90%;
+    width: 100%;
+    flex: 1;
 
     padding: 34px 28px 30px;
-
     text-align: center;
 
     background: rgba(55, 62, 58, 0.72);
 
     border: 1px solid rgba(255, 255, 255, 0.25);
-
     border-radius: 26px;
 
     box-shadow:
@@ -69,108 +98,77 @@ body {
         inset 0 1px 2px rgba(255,255,255,0.12);
 
     backdrop-filter: blur(5px);
-
 }
-
 
 /* =========================
    LOGO RADIO
    ========================= */
 
 .logo {
-
     width: 130px;
     height: 130px;
 
     object-fit: cover;
-
     border-radius: 50%;
 
     border: 3px solid rgba(170,255,170,0.60);
 
     box-shadow:
-
         0 0 10px rgba(70,255,90,0.80),
-
         0 0 28px rgba(70,255,90,0.55);
-
 }
 
-
 /* =========================
-   TITRE
+   TITRE RADIO
    ========================= */
 
 .title {
-
     margin-top: 28px;
 
     color: #ffe16a;
-
     font-size: 27px;
-
     line-height: 1.35;
-
     font-weight: bold;
 
-    text-shadow:
-        0 2px 5px rgba(0,0,0,0.75);
-
+    text-shadow: 0 2px 5px rgba(0,0,0,0.75);
 }
-
 
 /* CASQUE */
 
 .headphone {
-
     font-size: 29px;
-
     margin-right: 7px;
-
 }
-
 
 /* =========================
    SLOGAN
    ========================= */
 
 .slogan {
-
     margin-top: 12px;
     margin-bottom: 22px;
 
     color: white;
-
     font-size: 15px;
-
 }
-
 
 /* =========================
    ÉGALISEUR
    ========================= */
 
 .equalizer {
-
     height: 55px;
 
     display: flex;
-
     align-items: flex-end;
-
     justify-content: center;
-
     gap: 6px;
 
     margin-bottom: 18px;
-
 }
 
-
 .bar {
-
     width: 7px;
-
     border-radius: 6px 6px 2px 2px;
 
     background: linear-gradient(
@@ -179,16 +177,8 @@ body {
         #efff4b
     );
 
-    animation:
-        equalizer 0.75s
-        ease-in-out
-        infinite
-        alternate;
-
+    animation: equalizer 0.75s ease-in-out infinite alternate;
 }
-
-
-/* différentes hauteurs */
 
 .bar:nth-child(1) {
     height: 24px;
@@ -235,154 +225,226 @@ body {
     animation-delay: -0.50s;
 }
 
-
 @keyframes equalizer {
-
     from {
         transform: scaleY(0.45);
     }
-
     to {
         transform: scaleY(1);
     }
-
 }
-
 
 /* =========================
    LECTEUR AUDIO
    ========================= */
 
 audio {
-
     display: block;
-
     width: 100%;
-
     height: 54px;
-
     margin: 0 auto;
-
 }
 
-
 /* =========================
-   DIRECT 24H/24
+   DIRECT ET STATUT
    ========================= */
 
 .live {
-
     margin-top: 23px;
-
     color: #dddddd;
-
     font-size: 14px;
-
 }
 
-
 .live-dot {
-
     display: inline-block;
 
     width: 12px;
     height: 12px;
 
     margin-right: 7px;
-
     border-radius: 50%;
 
     background: #ff1025;
 
-    box-shadow:
-        0 0 9px rgba(255,0,30,0.85);
-
+    box-shadow: 0 0 9px rgba(255,0,30,0.85);
     vertical-align: -1px;
-
 }
 
+/* STATUT DU FLUX AAC EN ATTENTE */
+
+.pending-dot {
+    background: #ffc857;
+    box-shadow: 0 0 9px rgba(255,200,87,0.75);
+}
+
+/* =========================
+   AFFICHAGE SUR TÉLÉPHONE
+   ========================= */
+
+@media (max-width: 760px) {
+
+    body {
+        align-items: flex-start;
+        padding: 25px 14px;
+    }
+
+    .players {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .player-column {
+        width: 100%;
+        max-width: 360px;
+        flex: none;
+    }
+
+    .player-label {
+        font-size: 25px;
+    }
+}
 </style>
-
 </head>
-
 
 <body>
 
+<div class="players">
 
-<!-- PLAYER -->
+    <!-- =====================
+         LECTEUR MP3
+         ===================== -->
 
-<div class="player">
+    <div class="player-column">
 
+        <h2 class="player-label">Lecteur MP3</h2>
 
-    <!-- LOGO EN HAUT -->
+        <div class="player">
 
-    <img
-        src="logo.jpg"
-        class="logo"
-        alt="Radio des 3 Arbres"
-    >
+            <img
+                src="logo.jpg"
+                class="logo"
+                alt="Radio des 3 Arbres"
+            >
 
+            <div class="title">
+                <span class="headphone">🎧</span>
+                Radio des 3<br>
+                Arbres
+            </div>
 
-    <!-- TITRE -->
+            <div class="slogan">
+                Il faut que la vérité soit dite !! 🌿
+            </div>
 
-    <div class="title">
+            <div class="equalizer" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
 
-        <span class="headphone">🎧</span>
+            <audio
+                id="radio-mp3"
+                controls
+                preload="none"
+            >
+                <source
+                    src="https://radiodes3arbres.duckdns.org/stream"
+                    type="audio/mpeg"
+                >
+                Votre navigateur ne supporte pas le lecteur audio.
+            </audio>
 
-        Radio des 3<br>
-        Arbres
+            <div class="live">
+                <span class="live-dot"></span>
+                En direct 24h/24
+            </div>
 
+        </div>
     </div>
 
+    <!-- =====================
+         LECTEUR AAC
+         ===================== -->
 
-    <!-- SLOGAN -->
+    <div class="player-column">
 
-    <div class="slogan">
+        <h2 class="player-label">Lecteur AAC</h2>
 
-        Il faut que la vérité soit dite !! 🌿
+        <div class="player">
 
+            <img
+                src="logo.jpg"
+                class="logo"
+                alt="Radio des 3 Arbres"
+            >
+
+            <div class="title">
+                <span class="headphone">🎧</span>
+                Radio des 3<br>
+                Arbres
+            </div>
+
+            <div class="slogan">
+                Il faut que la vérité soit dite !! 🌿
+            </div>
+
+            <div class="equalizer" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <audio
+                id="radio-aac"
+                controls
+                preload="none"
+                aria-label="Lecteur AAC, flux en préparation"
+            >
+                Votre navigateur ne supporte pas le lecteur audio.
+            </audio>
+
+            <div class="live">
+                <span class="live-dot pending-dot"></span>
+                Flux AAC en préparation
+            </div>
+
+        </div>
     </div>
 
+</div>
 
-    <!-- ÉGALISEUR -->
+<!-- =====================
+     UN SEUL LECTEUR À LA FOIS
+     ===================== -->
 
-    <div class="equalizer">
+<script>
+const radioMP3 = document.getElementById("radio-mp3");
+const radioAAC = document.getElementById("radio-aac");
 
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+radioMP3.addEventListener("play", function () {
+    radioAAC.pause();
+});
 
-    </div>
+radioAAC.addEventListener("play", function () {
+    radioMP3.pause();
+});
+</script>
 
-
-    <!-- LECTEUR RADIO -->
-
-    <audio
-        id="radio"
-        controls
-        preload="none"
-    >
-
-        <source
-            src="https://radiodes3arbres.duckdns.org/stream"
-            type="audio/mpeg"
-        >
-
-        Votre navigateur ne supporte pas le lecteur audio.
-
-    </audio>
-
-
-    <!-- DIRECT -->
-
-    <div class="live">
-
+</body>
+</html>
         <span class="live-dot"></span>
 
         En direct 24h/24
